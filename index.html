@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello My Bestfriend ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 💖 PASSWORD SCREEN -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <h1>💖 Hey You 💖</h1>
+    <p>This surprise is only for someone special…</p>
+    <input type="password" id="passwordInput" placeholder="Enter the secret word 💌">
+    <button onclick="checkPassword()">Open My Heart ❤️</button>
+    <p id="errorMsg"></p>
+  </div>
+</div>
+
+<!-- ❤️ HEART BORDER -->
+<div class="heart-border top"></div>
+<div class="heart-border bottom"></div>
+<div class="heart-border left"></div>
+<div class="heart-border right"></div>
+
+<!-- ❤️ FALLING HEARTS -->
+<div class="falling-hearts"></div>
+
+<!-- PAGE 1 -->
+<section class="page active">
+  <h1>Hello, My Dear Bestfriend 💖</h1>
+  <div class="buttons">
+    <button onclick="nextPage()">Continue to Know</button>
+    <button onclick="exitSite()">Exit</button>
+  </div>
+  <div class="page-image">
+  <img src="page1.jpeg" alt="Cute memory" class="float-image">
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <h1>Thanks Macha 🤍 for staying</h1>
+  <p>You choosing to continue means more than you know…</p>
+
+  <div class="buttons">
+    <button class="tooltip" data-tip="Why are you leaving? Am I a stranger to you? 😔"
+      onclick="exitSite()">Shankar</button>
+
+    <button class="tooltip" data-tip="Thank you sweetheart for showing interest on me ❤️"
+      onclick="nextPage()">Macha</button>
+  </div>
+  <div class="page-image">
+  <img src="page2.jpeg" class="float-image" alt="Thanks for staying">
+</div>
+
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <h1>Our First Pic Abbayi💖</h1>
+  <p> This is our first pic.. Let's Make it Forever </p>
+
+  <div class="journey-container">
+    <img src="firstpic.jpeg" alt="Our First Pic" class="journey-img">
+  </div>
+
+  <div class="balloons">
+    <div class="balloon">Bujjulu</div>
+    <div class="balloon">Chinna</div>
+    <div class="balloon">Chinnodu</div>
+    <div class="balloon">Pottu</div>
+    <div class="balloon">Potty</div>
+    <div class="balloon">Kukkapilla</div>
+    <div class="balloon">Meow</div>
+    <div class="balloon">Sweetheart</div>
+    <div class="balloon">Abbayi</div>
+    <div class="balloon">Potty Fellow</div>
+    <div class="balloon">Macha</div>
+    <div class="balloon">Psycho</div>
+    <div class="balloon">Wastuuu</div>
+    <div class="balloon">Bangaram</div>
+  </div>
+
+  <div class="buttons">
+    <button class="tooltip" data-tip="Why are you calling me Yasoda? 😢"
+      onclick="exitSite()">Yasoda</button>
+
+    <button class="tooltip" data-tip="Thanks chinna, you are my cutie pie ❤️"
+      onclick="nextPage()">Ammu</button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <h1 class="glitter-text">
+    Thanks Nana 💖 for tolerating me<br><br>
+    I won’t make it so long<br><br>
+    <span class="big-love">I Love You Nana ❤️</span>
+  </h1>
+
+  <div class="buttons">
+    <button class="tooltip"
+      data-tip="Your smile is too pure as my love 🤍"
+      onclick="nextPage()">Keep Smiling</button>
+  </div>
+  <div class="page-image">
+  <img src="page4-love.jpeg" class="float-image" alt="Love image">
+</div>
+
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <h1 class="proposal-text">Will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button class="tooltip yes-btn"
+  data-tip="Aww! I am so excited 😍"
+  onclick="nextPage()">YES</button>
+    <button class="no-btn">NO</button>
+  </div>
+  <div class="page-image">
+  <img src="valentine-question.jpeg" alt="Love image" class="float-image">
+</div>
+
+</section>
+<!-- PAGE 6 : VALENTINE -->
+<section class="page valentine-page">
+  <h1 class="valentine-text">
+    💖 Happy Valentine's Day Kannaluu 💖<br><br>
+    You Are My First Love<br>
+    And I Want You To Be My Last 💞
+  </h1>
+  <div class="page-image final-image">
+  <img src="final-love.jpeg"
+       class="float-image last-image"
+       alt="Forever us">
+</div>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>

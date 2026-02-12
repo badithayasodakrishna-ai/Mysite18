@@ -1,0 +1,284 @@
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  background: skyblue;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* PAGE CONTROL */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ❤️ HEART BORDER */
+.heart-border {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.top { top: 0; width: 100%; }
+.bottom { bottom: 0; width: 100%; }
+.left { left: 0; height: 100%; writing-mode: vertical-rl; }
+.right { right: 0; height: 100%; writing-mode: vertical-rl; }
+
+.heart-border::before {
+  content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+}
+
+/* ❤️ FALLING HEARTS */
+.falling-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.falling-hearts span {
+  position: fixed;
+  top: -30px;
+  opacity: 0.35;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* ✨ GOLD BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+  z-index: 50;
+}
+
+.buttons button {
+  background: linear-gradient(45deg, gold, #ffd700, gold);
+  color: black;
+  padding: 14px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,215,0,0.8);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.buttons button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255,215,0,1);
+}
+
+/* 💬 TOOLTIP */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 140%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* 📦 IMAGE WRAPPER */
+.page-image,
+.journey-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  position: relative;
+}
+
+/* 🖼️ IMAGE ANIMATION (GLOBAL) */
+.journey-img,
+.float-image {
+  width: 180px;
+  max-width: 75%;
+  border-radius: 25px;
+
+  opacity: 0;
+  transform: scale(0.3) translateY(40px);
+
+  animation:
+    zoomIn 2.5s ease-out forwards,
+    floatPic 3.5s ease-in-out infinite 2.5s;
+}
+
+/* First image */
+.journey-img {
+  width: 150px;
+  max-width: 70%;
+  border-radius: 20px;
+}
+
+/* Final page default image size */
+.final-image .float-image {
+  width: 220px;
+  max-width: 80%;
+}
+
+/* 🎬 ZOOM IN */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 🌸 FLOAT */
+@keyframes floatPic {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* 🎈 BALLOONS */
+.balloons {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  background: red;
+  color: white;
+  padding: 12px;
+  animation: floatUp 15s linear infinite;
+  clip-path: polygon(
+    50% 0%, 100% 35%, 75% 100%,
+    50% 80%, 25% 100%, 0% 35%
+  );
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh); }
+}
+
+/* 💖 GLITTER LOVE TEXT */
+.glitter-text {
+  font-size: 28px;
+  color: #002147;
+  text-shadow: 0 0 10px pink, 0 0 20px gold;
+  animation: glitter 2s infinite alternate;
+}
+
+.big-love {
+  font-size: 44px;
+  color: red;
+  text-shadow: 0 0 30px gold;
+}
+
+@keyframes glitter {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 30px gold; }
+}
+
+/* 💘 PROPOSAL */
+.proposal-text {
+  font-size: 38px;
+  color: #ff0066;
+  text-shadow: 0 0 15px pink;
+}
+
+/* 💗 VALENTINE FINAL PAGE */
+.valentine-page {
+  background: pink;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.valentine-text {
+  font-size: 34px;
+  color: #c70039;
+  text-shadow: 0 0 20px white, 0 0 30px hotpink;
+  animation: loveGlow 2s infinite alternate;
+}
+
+@keyframes loveGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* 🔐 LOCK SCREEN */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: pink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.lock-box {
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 0 30px hotpink;
+  animation: popIn 1s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+  .journey-img { width: 140px; }
+  .float-image { width: 160px; }
+}
+
+/* 💗 FINAL IMAGE — SMALL + FLOATING (FIXED) */
+.last-image {
+  width: 140px;
+  max-width: 55%;
+  z-index: 100;
+
+  opacity: 0;
+  transform: scale(0.3) translateY(40px);
+
+  animation:
+    zoomIn 2.5s ease-out forwards,
+    floatPic 3.5s ease-in-out infinite 2.5s;
+}
